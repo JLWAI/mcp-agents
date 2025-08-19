@@ -1,0 +1,48 @@
+# TTL Schedules Configuration
+# Time To Live settings for different types of agent documentation
+
+# Core documentation component TTL (in days)
+knowledge_base: 30           # API changes, regulations, federal requirements
+tool_requirements: 90        # System dependencies, authentication, versions  
+template_formats: 180        # Output formats and structures
+validation_benchmarks: 60    # Performance thresholds, accuracy standards
+llm_configurations: 120      # Model versions, parameters, fine-tuning
+
+# Default TTL for complete agent documents
+default_agent_ttl: 60
+
+# Agent-specific TTL overrides (if different from default)
+agent_specific_ttl:
+  COLLECTION_PIPELINE_MONITOR: 45    # More frequent updates due to API volatility
+  DATABASE_PERFORMANCE_ANALYST: 90   # Less frequent, more stable requirements
+  DATA_QUALITY_ENFORCER: 30          # Frequent updates for quality standards
+  MARKET_INTELLIGENCE_ANALYST: 60    # Standard federal market analysis
+
+# TTL warning thresholds (percentage of TTL)
+warning_thresholds:
+  stale_warning: 0.7      # Warn when 70% of TTL has passed
+  expired_threshold: 1.0   # Mark expired at 100% of TTL
+  critical_threshold: 1.5  # Mark critical at 150% of TTL
+
+# Update priorities and deadlines
+update_priorities:
+  CRITICAL:
+    deadline_hours: 24    # Must be updated within 24 hours
+    auto_schedule: true
+  HIGH:
+    deadline_days: 3      # Must be updated within 3 days
+    auto_schedule: true
+  MEDIUM:
+    deadline_days: 7      # Must be updated within 1 week
+    auto_schedule: true
+  LOW:
+    deadline_days: 30     # Can wait up to 30 days
+    auto_schedule: false  # Manual scheduling
+
+# Automated update triggers
+automation:
+  daily_check: true           # Run daily TTL expiration check
+  weekly_review: true         # Run weekly agent effectiveness review
+  event_driven_updates: true  # Enable webhook-based updates
+  auto_pr_creation: true      # Automatically create PRs for updates
+  auto_merge_if_validated: true # Auto-merge if all validations pass
